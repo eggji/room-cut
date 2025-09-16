@@ -1,0 +1,44 @@
+# Video processing parameters
+video_processing:
+  clip_analysis:
+    change_threshold: 0.80    # CLIP embedding similarity threshold
+    min_gap_sec: 1           # Minimum gap between representative frames (seconds)
+    max_gap_sec: 5           # Maximum gap between representative frames (seconds)
+
+  openai:
+    model: "gpt-4o"          # OpenAI model for room analysis
+    retry_attempts: 3        # Number of retry attempts for API calls
+
+  post_processing:
+    min_segment_duration: 2.0 # Minimum segment duration (seconds)
+
+# Room type definitions
+room_types:
+  living_room: { label: "Living Room", color: "#28a745" }
+  bedroom: { label: "Bedroom", color: "#6f42c1" }
+  kitchen: { label: "Kitchen", color: "#fd7e14" }
+  bathroom: { label: "Bathroom", color: "#17a2b8" }
+  dining_room: { label: "Dining Room", color: "#ffc107" }
+  study_room: { label: "Study Room", color: "#6c757d" }
+  balcony: { label: "Balcony", color: "#20c997" }
+  corridor: { label: "Corridor", color: "#e83e8c" }
+  hallway: { label: "Hallway", color: "#795548" }
+  other: { label: "Other", color: "#6f42c1" }
+  unknown: { label: "Unknown", color: "#9E9E9E" }
+
+# Server configuration
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# Processing limits
+limits:
+  max_upload_size: 524288000  # 500MB in bytes
+  max_concurrent_jobs: 3
+  
+# Storage paths
+storage:
+  uploads_dir: ".uploads"
+  runs_dir: ".runs"
+  thumbnails_dir: ".runs/thumbnails"
